@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Inventário</title>
+</head>
+<body id="topo">
+    
+    <!--Titulo e Informações-->
+    <header>
+        <h1>Portal de Inventário e Documentação de TI</h1>
+        <p>Responsável: Samuel Bonete Ramires</p>
+        <p>Disciplina: Criação de Sites</p>
+    </header>
+
+    <!--Menu de Navegação-->
+    <nav>
+        <h2>Menu de Navegação</h2>
+        <ul>
+            <li><a href="#cadastro">Cadastro de Ativos</a></li>
+            <li><a href="#IPs">Tabela de IPs</a></li>
+            <li><a href="#logs">Logs</a></li>
+            <li><a href="#status">Status</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        
+    <!--Cadastro de Máquinas-->
+    <section>
+        <h2 id="cadastro">Cadastro de Máquinas</h2>
+
+        <fieldset>
+            <legend>Informações Técnicas</legend>
+
+            <label for="host">Nome do Host:</label>
+            <input type="text" name="host" id="host"><br>
+
+            <label for="ip">Endereço de IP:</label>
+            <input type="text" name="ip" id="ip"><br>
+
+            <label for="ram">Memória RAM:</label>
+            <input type="number" name="ram" id="ram"><br>
+
+            <label for="sistema">Sistema Operacional:</label>
+            <select name="sistema" id="sistema">
+                <optgroup label="Windows">
+                    <option>Windows 10</option>
+                    <option>Windows 11</option>
+                    <option>Windows 8</option>
+                    <option>Windows 7</option>
+                </optgroup>
+                <optgroup label="Linux">
+                    <option>Ubuntu</option>
+                    <option>Debian</option>
+                </optgroup>
+            </select><br>
+
+            <label for="fabricante">Fabricante:</label>
+            <input list="fabricantes" id="fabricante" name="fabricante">
+            <datalist id="fabricantes">
+                <option value="Dell">
+                <option value="HP">
+                <option value="Cisco">
+            </datalist>
+
+        </fieldset> 
+    </section>
+
+    <!--Tabela de IPs-->
+    <section>
+        <fieldset>
+        <h2 id="IPs">Tabela de IPs</h2>
+        
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Setor</th>
+                        <th>Dispositivo</th>
+                        <th>IP</th>
+                        <th>VLAN</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td rowspan="2">Administrativo</td>
+                        <td>PC-01</td>
+                        <td>192.168.0.10</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>PC-02</td>
+                        <td>192.168.0.11</td>
+                        <td>10</td>
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="4">Total de dispositivos: 2</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </fieldset>
+    </section>
+
+    <!--Logs-->
+    <section>
+        <fieldset>
+        <h2 id="logs">Logs e Diagnóstico do Sistema</h2>
+
+        <article>
+            <h3>Teste de Conectividade</h3>
+            <p>Para testar a conectividade com o servidor utilize o comando abaixo:</p>
+
+            <pre><code>ping 192.168.0.1</code></pre>
+
+            <p>Pressione <kbd>Enter</kbd> para executar o comando.</p>
+
+            <p>Resultado obtido:</p>
+            <samp>
+Resposta de 192.168.0.1: tempo esgotado.
+Erro: Host unreachable.
+            </samp>
+        </article>
+
+        <article>
+            <h3>Falha na Obtenção de IP</h3>
+
+            <p>O serviço <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> não respondeu.</p>
+
+            <pre><code>ipconfig /renew</code></pre>
+
+            <samp>
+Não foi possível contatar o servidor DHCP.
+Endereço IP não atribuído.
+            </samp>
+        </article>
+        </fieldset>
+        </fieldset>
+    </section>
+
+    <!--Status-->
+    <section>
+        <fieldset>
+        <h2 id="status">Status</h2>
+
+        <p>CPU:</p>
+        <meter value="70" min="0" max="100"></meter>
+
+        <p>RAM:</p>
+        <meter value="45" min="0" max="100"></meter>
+
+        <p>Disco:</p>
+        <meter value="80" min="0" max="100"></meter>
+        </fieldset>
+    </section>
+
+    <!--Imagem-->
+    <section>
+        <h2>Topologia da Rede</h2>
+
+        <figure>
+            <img src="/Imagens/66cd4681e15a6954b0505673.png" alt="Topologia de rede">
+            <figcaption>Estrutura básica da rede</figcaption>
+        </figure>
+        
+    </section>
+
+    <!--FAQ-->
+    <section>
+        <h2 id="faq">FAQ Técnico</h2>
+
+        <details>
+            <summary>Por que estou sem internet?</summary>
+            <p>Verifique o cabo de rede ou conexão Wi-Fi.</p>
+        </details>
+
+        <details>
+            <summary>O que fazer quando o IP não responde?</summary>
+            <p>Execute o comando ping e verifique a conectividade.</p>
+        </details>
+    </section>
+
+    <!--Aside-->
+    <aside>
+        <h2>Informações Rápidas</h2>
+        <p><mark>IP crítico:</mark> 192.168.0.1</p>
+        <p>Sistema operando normalmente.</p>
+    </aside>
+
+    <!--Botão topo-->
+    <section>
+    <p><a href="#topo">Voltar ao topo</a></p>
+    </section>
+
+    </main>
+
+    <!--Footer-->
+    <footer>
+        <p>&copy; 2026 - Samuel Bonete Ramires</p>
+        <time datetime="2026-04-14">14 de abril de 2026</time>
+    </footer>
+
+</body>
+</html>
